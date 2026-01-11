@@ -7,14 +7,22 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-//TODO float
-
-func backConvert(u finance.Unit, t *testing.T, value uint64) uint64 {
-	v, err := u.Parse(u.Convert(value))
-	assert.NoError(t, err)
-
-	return v
-}
+//func TestFloat(t *testing.T) {
+//	u2, err := finance.NewUnit(2)
+//	assert.NoError(t, err)
+//	f := u2.ToFloat(100023)
+//	assert.Equal(t, uint64(100023), u2.FromFloat(f))
+//
+//	u18, err := finance.NewUnit(18)
+//	assert.NoError(t, err)
+//	f = u18.ToFloat(100023)
+//	assert.Equal(t, uint64(100023), u18.FromFloat(f))
+//
+//	u8, err := finance.NewUnit(8)
+//	assert.NoError(t, err)
+//	f = u8.ToFloat(18446744073709551615)
+//	assert.Equal(t, uint64(18446744073709551615), u8.FromFloat(f))
+//}
 
 func Test8(t *testing.T) {
 	var v uint64
@@ -100,4 +108,11 @@ func Test19(t *testing.T) {
 	u, err = finance.NewUnit(18)
 	assert.NoError(t, err)
 	assert.Equal(t, "18.446744073709551615", u.Convert(18446744073709551615))
+}
+
+func backConvert(u finance.Unit, t *testing.T, value uint64) uint64 {
+	v, err := u.Parse(u.Convert(value))
+	assert.NoError(t, err)
+
+	return v
 }

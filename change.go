@@ -2,18 +2,17 @@ package finance
 
 import (
 	"fmt"
-	"math"
 	"math/big"
 	"strconv"
 )
 
 type Unit struct {
-	precision int
-
+	precision         int
 	denominatorBigInt *big.Int
-	denominator       uint64
-	denominatorFloat  float64
-	fracMul           float64
+
+	//denominator       		uint64
+	//denominatorFloat  		float64
+	//doubleDenominatorFloat	float64
 }
 
 // NewUnit creates a new Unit with the specified precision, ensuring the precision does not exceed 18
@@ -28,15 +27,15 @@ func NewUnit(precision uint) (Unit, error) {
 		denominator *= 10
 	}
 
-	df := float64(denominator)
+	//df := float64(denominator)
 
 	return Unit{
 		precision:         int(precision),
 		denominatorBigInt: new(big.Int).SetUint64(denominator),
 
-		denominator:      denominator,
-		denominatorFloat: df,
-		fracMul:          df * df,
+		//denominator:      denominator,
+		//denominatorFloat: df,
+		//doubleDenominatorFloat: df * df,
 	}, nil
 }
 
@@ -91,22 +90,21 @@ func (m Unit) Parse(value string) (uint64, error) {
 	return n.Uint64(), nil
 }
 
-// FromFloat converts a floating-point number to an integer representation based on the Unit's precision
-func (m Unit) FromFloat(amount float64) uint64 {
-	if m.precision == 0 {
-		return uint64(amount)
-	}
-
-	i, frac := math.Modf(amount)
-
-	return uint64(i)*m.denominatorBigInt.Uint64() + uint64(math.Round(frac*m.fracMul)/m.denominatorFloat)
-}
-
-// ToFloat converts the given uint64 amount to a floating-point number using the Unit's denominatorFloat value
-func (m Unit) ToFloat(amount uint64) float64 {
-	if m.precision == 0 {
-		return float64(amount)
-	}
-
-	return float64(amount) / m.denominatorFloat
-}
+//// FromFloat converts a floating-point number to an integer representation based on the Unit's precision
+//func (m Unit) FromFloat(amount float64) uint64 {
+//	if m.precision == 0 {
+//		return uint64(amount)
+//	}
+//
+//	i, frac := math.Modf(amount)
+//
+//	return uint64(i)*m.denominatorBigInt.Uint64() + uint64(math.Round(frac*m.doubleDenominatorFloat)/m.denominatorFloat)
+//}
+//// ToFloat converts the given uint64 amount to a floating-point number using the Unit's denominatorFloat value
+//func (m Unit) ToFloat(amount uint64) float64 {
+//	if m.precision == 0 {
+//		return float64(amount)
+//	}
+//
+//	return float64(amount) / m.denominatorFloat
+//}
