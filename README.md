@@ -1,2 +1,1 @@
-# finance
-Finance helper
+## Finance library
